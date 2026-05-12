@@ -1,0 +1,91 @@
+This document describes the AI-Powered Workflow Automation & Approval System — a structured process for managing employee requests (purchases, leave, and other approvals) using AI-assisted analysis and multi-level review.
+The system combines human decision-making with AI-generated insights to improve speed, consistency, and accuracy in the approval process. The AI engine provides recommendations; the Manager retains full authority over final decisions.
+The following table outlines each step in the approval workflow from request submission through to completion.
+The system involves four key roles, each with distinct responsibilities:
+The AI Engine operates as an intelligent analysis layer. It processes each request and delivers structured recommendations to support the manager's decision.
+Each request passes through the following states from submission to completion:
+The following color coding is used throughout the workflow diagrams:
+The AI-Powered Workflow Automation & Approval System is built on the following principles:
+Human-in-the-loop: AI assists but never decides. All final approvals are made by authorized humans.
+Transparency: Every step is logged and visible to relevant stakeholders in real time.
+Scalability: The system supports multiple request types (purchase, leave, other) and can be extended.
+Risk Management: High-value requests (> $5,000) require an additional Finance approval layer.
+Anomaly Detection: The AI flags unusual or suspicious requests for additional scrutiny.
+Role Clarity: Each role (Admin, Employee, Manager, AI Engine) has well-defined responsibilities.
+This document serves as the primary reference for understanding the workflow logic, role responsibilities, AI processing flow, and state transitions within the system.
+
+--- Table ---
+1. DOCUMENT OVERVIEW
+
+--- Table ---
+2. MAIN WORKFLOW — Step by Step
+
+--- Table ---
+Step | Action | Description
+1 | Employee Submits Request | The employee submits a request (Purchase / Leave / Other) through the system portal.
+2 | System Logs Request | The system automatically logs the request and sets the status to PENDING.
+3 | Manager Receives Notification | The assigned manager is notified of the new request awaiting review.
+4 | AI Engine Analyzes Request | The AI engine analyzes the request for urgency, risk score, and generates a plain-language summary.
+5 | Manager Reviews + AI Recommendation | The manager reviews the full request alongside the AI-generated analysis and recommendation.
+6 | Manager Decision | The manager either Approves or Rejects. If rejected, the employee is notified immediately.
+7 | Finance Check (if Approved) | If approved and the amount exceeds $5,000, the request is escalated for Finance Approval.
+8 | Final Approval Granted | Once all approvals are complete, the request is marked as COMPLETED and the employee is notified.
+
+--- Table ---
+Key Decision Logic:
+• If Manager REJECTS → Employee is notified. Workflow ends.
+• If Manager APPROVES and Amount ≤ $5,000 → Final Approval Granted immediately.
+• If Manager APPROVES and Amount > $5,000 → Finance Approval Required before completion.
+
+--- Table ---
+3. ROLE RESPONSIBILITIES
+
+--- Table ---
+ADMIN | EMPLOYEE | MANAGER | AI ENGINE
+Creates and manages workflows | Submits requests (purchase, leave) | Reviews employee requests | Detects urgency level automatically
+Defines approval steps and rules | Tracks request status live | Approves or Rejects requests | Generates plain-language summaries
+Manages user accounts and roles | Receives approval or rejection notice | Can assign to other reviewers | Gives approve or reject suggestions
+Configures system settings | Views final decision details | Uses AI recommendations as guide | Flags suspicious or anomaly requests
+
+--- Table ---
+4. AI ENGINE FLOW — Input to Process to Output
+
+--- Table ---
+INPUT | AI PROCESSING | OUTPUT
+Request Data | AI Analysis Engine | AI Results Delivered
+• Request type (purchase/leave) | • Classify urgency (Low/Med/High) | • Approve or Reject suggestion
+• Amount or duration | • Calculate risk score (0 to 100) | • Risk Score (e.g. 72 out of 100)
+• Employee history | • Compare with company policy | • Short request summary
+• Department info | • Detect unusual patterns | • Anomaly flag if suspicious
+• Previous requests | • Generate plain summary | • Urgency label
+
+--- Table ---
+⚠  NOTE: The AI only recommends — the Manager makes the final decision.
+
+--- Table ---
+5. WORKFLOW STATE FLOW
+
+--- Table ---
+PENDING
+Employee submits | → | IN REVIEW
+Manager opens it | → | AI PROCESSING
+AI runs analysis | → | APPROVED / REJECTED
+Manager decides | → | COMPLETED
+All steps done
+
+--- Table ---
+PENDING | Request has been submitted by the employee and awaits manager review.
+IN REVIEW | The manager has opened the request and is reviewing the details.
+AI PROCESSING | The AI engine is actively analyzing the request (urgency, risk, summary).
+APPROVED | The manager has approved the request. Finance review may follow for high-value requests.
+REJECTED | The manager has rejected the request. The employee is notified automatically.
+COMPLETED | All required approvals have been granted. The process is fully closed.
+
+--- Table ---
+6. COLOR LEGEND
+
+--- Table ---
+Employee Action | Manager Action | AI Engine Step | Finance / High-value | Decision Point
+
+--- Table ---
+7. SUMMARY & DESIGN PRINCIPLES
